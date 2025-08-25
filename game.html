@@ -36,7 +36,7 @@
 
         }
       #head{
-        color: rgba(216, 203, 203, 0.596);
+        color: rgba(230, 230, 230, 0.596);
         margin-top: 10%;
         font-family:'Macondo', cursive;
         
@@ -107,6 +107,7 @@
 <body>
     <div>
         <h1  class="text-center   animate__animated animate__backInUp"id="head">MEMORY GAME</h1>
+        <h4 class="text-center text-light mt-3"> moves:<span id="moves">0</span></h4>
         <div id="board">
         </div>
     </div>
@@ -143,8 +144,9 @@
     let flipcards = [];
     let match = 0;
     let lock = false;
+    let moveCount=0;
 
-   ;
+   
 
 
  
@@ -178,6 +180,8 @@
 
     function check() {
         if (flipcards.length === 2) {
+            moveCount++;
+            document.getElementById("moves").textContent = moveCount;
             const [card1, card2] = flipcards
             if (card1.textContent === card2.textContent) {
                 // match found
