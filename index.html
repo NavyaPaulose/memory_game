@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Home</title>
+    <!-- bootstrap -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-LN+7fdVzj6u52u30Kp6M/trliBMCMKTyK833zpbD+pXdCLuTusPj697FH4R/5mcr" crossorigin="anonymous">
+<!-- google fonts -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link
+    href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400..700&family=Lato:ital,wght@0,100;0,300;0,400;0,700;0,900;1,100;1,300;1,400;1,700;1,900&family=Montserrat:ital,wght@0,100..900;1,100..900&family=Playfair+Display:ital,wght@0,400..900;1,400..900&family=Smooch+Sans:wght@100..900&family=Space+Grotesk:wght@300..700&display=swap"
+    rel="stylesheet">
+    <!-- animated css -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css" />
+
+<style>
+      span.mb-3{
+        text-align:center;
+        color: rgba(216, 203, 203, 0.596);
+        font-size: 2rem;
+      }
+     button.btn{
+        margin:20%; 
+        width:20% ;
+        height:75px;
+        background-color: rgba(149, 135, 163, 0.4);
+        backdrop-filter:blur(10px);
+     }
+
+   
+    @media (max-width: 576px){
+        .text-center div{
+            width:90%;
+            margin: 15%;
+            
+        }
+        button.btn{
+            width: 60%;
+            height: 50px;
+            margin: 10%;
+            font-size: 1.1rem;
+            
+        }
+         span.mb-3{
+            font-size: 1.1rem;
+         }
+    }
+    
+</style>
+
+</head>
+<body style="background-image:url(./img/homeback.jpg); background-attachment: fixed;background-size: cover;font-family:'Macondo', cursive;">
+    <div class="text-center w-100  mt-5 d-flex flex-column align-items-center ">
+        <span class="mb-3 animate__animated animate__backInUp">Flip two cards and find pairs</span>
+        <div class="border rounded shadow text-center"style="width:55%;background-color:transparent;margin:8%;">
+        
+        <button onclick="startgame()" class="btn btn-light" >START</button>
+    </div>
+    </div>
+</body>
+<script src="./main.js"></script>
+</html>

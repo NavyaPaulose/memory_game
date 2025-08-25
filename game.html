@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>landingg</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css" rel="stylesheet"
+        integrity="sha384-LN+7fdVzj6u52u30Kp6M/trliBMCMKTyK833zpbD+pXdCLuTusPj697FH4R/5mcr" crossorigin="anonymous">
+        <!-- animated css -->
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css" />
+
+    <!-- internal css -->
+    <style>
+        * {
+            margin: 0px;
+            padding: 0px;
+            box-sizing: border-box;
+            font-family: 'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif;
+        }
+
+        body {
+     background-image: url("./img/cardback.jpg");
+     background-attachment:fixed;
+     background-size: cover;
+ 
+        }
+
+        #board {
+            display: grid;
+            grid-template-columns: repeat(4, 100px);
+            gap: 10px;
+            justify-content: center;
+            margin-top: 10rem;
+
+        }
+      #head{
+        color: rgba(216, 203, 203, 0.596);
+        margin-top: 10%;
+        font-family:'Macondo', cursive;
+        
+        }
+
+        .card {
+            width: 100%;
+            height: 100%;
+            background-color: rgb(137, 79, 160);
+            color: transparent;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 2rem;
+            cursor: pointer;
+            border-radius: 8px;
+            transition: transform 0.6s;
+            transform-style: preserve-3d;
+            position: relative;
+
+        }
+
+        .card.flipped {
+            color: rgb(106, 70, 106);
+            background-color: rgb(66, 42, 78);
+            transform: rotateY(180deg)
+        }
+
+        .card::before {
+            content: "";
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            top: 0;
+            left: 0;
+            background: rgb(84, 29, 84);
+            backface-visibility: hidden;
+            border-radius: 8px;
+            z-index: 1;
+            transform: rotateY(0deg);
+
+        }
+
+        .card.flipped::before {
+            background: transparent;
+            transform: rotateY(180deg);
+            z-index: -1;
+
+        }
+        .button{
+            background-color: #6f42c1;
+        }
+       #myModal{
+            background-color: #43165f;
+        }
+
+        @media screen and (max-width:400px) {
+            #board {
+                grid-template-columns: repeat(2, 80px);
+                gap: 8px;
+                margin-top: 3rem;
+            }
+
+        }
+    </style>
+</head>
+
+<body>
+    <div>
+        <h1  class="text-center   animate__animated animate__backInUp"id="head">MEMORY GAME</h1>
+        <div id="board">
+        </div>
+    </div>
+    <!-- modal -->
+    <div class="modal fade" id="myModal" tabindex="-1" aria-labelledby="modalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="modalLabel">Game Over</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <p>Congratulations 🥳, you won the Memory Game </p>
+                </div>
+                <div class="modal-footer">
+                    <button  onclick="close()" type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+                    <button  onclick="location.reload()" type="button" class="btn btn-dark ">Reset</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/js/bootstrap.bundle.min.js"
+    integrity="sha384-ndDqU0Gzau9qJ1lfW4pNLlhNTkCfHzAVBReH9diLvGRem5+R9g2FzA8ZGN954O5Q"
+    crossorigin="anonymous"></script>
+
+<script>
+
+    const gameBoard = document.getElementById("board")
+    const emojis = ["🪄", "🪶", "🔮", "🧙", "🦄", "🧚", "🍄", "🌕ִֶָ"];
+    const cards = [...emojis, ...emojis]   //spread
+    let flipcards = [];
+    let match = 0;
+    let lock = false;
+
+   ;
+
+
+ 
+    //  shuffle elements
+    function shuffle(array) {
+        for (let i = array.length - 1; i > 0; i--) {
+            // generate a random index
+            const randIndex = Math.floor(Math.random() * (i + 1))
+            // swap elements
+            const temp = array[i];
+            array[i] = array[randIndex];
+            array[randIndex] = temp;
+        }
+    }
+    shuffle(cards);
+
+    function reset() {
+        flipcards = []
+        lock = false
+    }
+    function close(){
+    window.location="./index.html"
+   }
+
+
+    const modalElement = document.getElementById("myModal");
+    const myModal = new bootstrap.Modal(modalElement,{
+        backdrop:'static',
+        keyboard:false
+    });
+
+    function check() {
+        if (flipcards.length === 2) {
+            const [card1, card2] = flipcards
+            if (card1.textContent === card2.textContent) {
+                // match found
+                match += 2
+
+                card1.removeEventListener("click", cardClick);
+                card2.removeEventListener("click", cardClick);
+                reset();
+                if (match === cards.length) {
+                    setTimeout(() => { myModal.show() }, 500);
+                }
+            } else {
+                // no match
+                lock = true;
+                setTimeout(() => {
+                    card1.classList.remove("flipped");
+                    card2.classList.remove("flipped");
+                    reset();
+                }, 1000);
+            }
+        }
+    }
+   
+    function cardClick(event){
+        if(lock) return;
+        const clickedCard = event.currentTarget;
+        if(flipcards.includes(clickedCard) || clickedCard.classList.contains("flipped"))
+            return;
+        clickedCard.classList.add("flipped");
+        flipcards.push(clickedCard);
+
+        if(flipcards.length===2){
+            check();
+        }
+    }
+
+    // create element and append to board
+    cards.forEach(emoji => {
+        const card = document.createElement("div");
+        card.className = "card";
+        card.textContent = emoji;
+        card.addEventListener("click", cardClick);
+        //append thd card to board
+        gameBoard.appendChild(card);
+    });
+   
+</script>
+</body>
+
+</html>
